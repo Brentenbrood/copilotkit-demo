@@ -1,0 +1,126 @@
+@import '@copilotkit/angular/styles.css';
+
+/* Self-hosted fallback for offline use: drop Chillax and Synonym woff2 files in public/fonts. */
+@font-face { font-family: 'Chillax'; src: url('/fonts/Chillax-Variable.woff2') format('woff2'); font-weight: 200 700; font-display: swap; }
+@font-face { font-family: 'Synonym'; src: url('/fonts/Synonym-Variable.woff2') format('woff2'); font-weight: 200 700; font-display: swap; }
+
+/* Heckers Software tokens (style guide, section 3) */
+:root {
+  --color-dark: #0b1220; --color-dark-alt: #0f1a2b; --color-dark-strong: #16243a; --color-dark-soft: #1d2f4a;
+  --color-light: #f4f6f9; --color-light-alt: #e9edf3; --color-light-raised: #ffffff;
+  --color-ink: #363d4b; --color-ink-muted: #5c667a; --color-ink-light: #e8edf6;
+  --color-stroke: #d6dbe5; --color-stroke-strong: #c2c9d6;
+  --color-accent: #2f7dd1; --color-accent-strong: #2563a8; --color-accent-ink: #1f4f87;
+  --color-link: #1f4f87; --color-link-hover: #2563a8;
+  --color-accent-secondary: #3aa3a0;
+  --color-danger: #c2413b; --color-warning: #b0892f; --color-success: #27775f;
+  --background-gradient-primary: linear-gradient(180deg, #0f1a2b 0%, #0b1220 100%);
+
+  --color-heading: var(--color-dark);
+  --font-display: 'Chillax', ui-sans-serif, system-ui, sans-serif;
+  --font-text: 'Synonym', ui-sans-serif, system-ui, sans-serif;
+  --font-code: ui-monospace, 'Cascadia Code', 'Fira Code', Menlo, Consolas, monospace;
+  --ease-soft: cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+/* Dark theme (style guide): only light surfaces, text, strokes, links and status tones flip. */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --color-light: #0f1726; --color-light-alt: #182131; --color-light-raised: #1d283b;
+  --color-ink: #e6ecf7; --color-ink-muted: #9fadc4;
+  --color-stroke: #2c3a52; --color-stroke-strong: #3d4c68;
+  --color-link: #7fb6ef; --color-link-hover: #a8d0f8;
+  --color-danger: #e5756e; --color-warning: #d2a84f; --color-success: #4fb492;
+  --color-heading: #ffffff;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+body { font-family: var(--font-text); color: var(--color-ink); background: var(--color-light); line-height: 1.6; -webkit-font-smoothing: antialiased; }
+h1, h2, h3, button { font-family: var(--font-display); text-wrap: balance; }
+:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 3px; }
+
+app-root { display: grid; grid-template-columns: 1fr 384px; height: 100vh; }
+main { padding: 1.75rem 2rem; overflow: auto; }
+aside { border-left: 1px solid var(--color-stroke); background: var(--color-light-raised); display: flex; min-height: 0; }
+
+/* Header: eyebrow + display title */
+header { position: relative; display: flex; align-items: flex-end; justify-content: space-between; gap: 1rem; padding-top: 1.25rem; margin-bottom: 1.5rem; }
+header::before { content: 'Demo dashboard'; position: absolute; top: 0; left: 0; font-family: var(--font-text); font-weight: 500; font-size: 0.6875rem; line-height: 1; letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-ink-muted); }
+h1 { font-weight: 500; font-size: 2rem; line-height: 1.02; letter-spacing: -0.01em; margin: 0; color: var(--color-heading); }
+
+/* Chips (part 2) */
+.chips { display: flex; gap: 0.5rem; }
+.chip { font-family: var(--font-text); font-weight: 500; font-size: 0.75rem; padding: 0.2rem 0.75rem; border-radius: 999px; background: var(--color-light-alt); color: var(--color-link); border: 1px solid var(--color-stroke); transition: background-color 0.2s ease, color 0.2s ease; }
+
+/* Filters (part 1): pill controls */
+.filters { display: flex; gap: 0.75rem; align-items: center; }
+.segmented { display: flex; gap: 2px; background: var(--color-light-alt); border: 1px solid var(--color-stroke); border-radius: 999px; padding: 3px; }
+.segmented button { border: 0; background: transparent; padding: 0.35rem 0.9rem; border-radius: 999px; font-family: var(--font-text); font-weight: 500; font-size: 0.8125rem; color: var(--color-ink-muted); cursor: pointer; transition: background-color 0.2s ease, color 0.2s ease; }
+.segmented button:hover { color: var(--color-ink); }
+.segmented button.active { background: var(--color-accent-strong); color: #fff; }
+select { font-family: var(--font-text); font-size: 0.875rem; padding: 0.5rem 0.9rem; border-radius: 8px; border: 1px solid var(--color-stroke-strong); background: var(--color-light-raised); color: var(--color-ink); }
+select:focus { outline: none; border-color: var(--color-accent); box-shadow: 0 0 0 3px rgba(47, 125, 209, 0.22); }
+
+/* Description: dark feature panel (part 2) */
+.description { position: relative; overflow: hidden; display: block; background: var(--background-gradient-primary); color: var(--color-ink-light); border-radius: 15px; padding: 1.25rem 1.5rem 1.1rem; margin-bottom: 1.5rem; box-shadow: 0 24px 50px rgba(11, 18, 32, 0.18); }
+.description::after { content: ''; position: absolute; top: -40%; right: -10%; width: 55%; height: 140%; background: radial-gradient(closest-side, rgba(47, 125, 209, 0.2), transparent); pointer-events: none; }
+.description label { position: relative; font-family: var(--font-text); font-weight: 500; font-size: 0.6875rem; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(232, 237, 246, 0.74); }
+.description textarea { position: relative; width: 100%; margin-top: 0.5rem; border: 1px solid rgba(232, 237, 246, 0.18); border-radius: 8px; padding: 0.7rem 0.85rem; resize: none; background: rgba(232, 237, 246, 0.05); font-family: var(--font-text); font-size: 1rem; line-height: 1.6; color: var(--color-ink-light); outline: none; transition: border-color 0.2s ease, box-shadow 0.2s ease; }
+.description textarea:focus { border-color: var(--color-accent); box-shadow: 0 0 0 3px rgba(47, 125, 209, 0.22); }
+.description .actions { position: relative; display: flex; justify-content: space-between; align-items: center; margin-top: 0.85rem; }
+.description .status { font-size: 0.875rem; color: rgba(232, 237, 246, 0.74); }
+.description button { border: 1px solid transparent; background: var(--color-accent-strong); color: #fff; font-weight: 500; font-size: 0.9375rem; padding: 0.6em 1.5em; border-radius: 100px; cursor: pointer; transition: background-color 0.2s ease; }
+.description button:hover:not(:disabled) { background: var(--color-accent-ink); }
+.description button:disabled { background: transparent; border-color: rgba(232, 237, 246, 0.3); color: rgba(232, 237, 246, 0.6); cursor: default; }
+
+/* Cards */
+.kpis { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 1rem; margin-bottom: 1rem; }
+.charts { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 1rem; }
+.card { background: var(--color-light-raised); border: 1px solid var(--color-stroke); border-radius: 12px; padding: 1.25rem 1.5rem; display: block; transition: box-shadow 0.2s ease; animation: arrive 0.24s var(--ease-soft); }
+.card:hover { box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08); }
+.card .label { font-family: var(--font-text); font-weight: 500; font-size: 0.6875rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-ink-muted); }
+/* A widget with its own region or days wears it as a chip under the title. */
+.card .scope { display: inline-block; margin-top: 0.45rem; }
+.kpi .value { font-family: var(--font-display); font-weight: 500; font-size: 2rem; line-height: 1.1; letter-spacing: -0.01em; margin-top: 0.5rem; color: var(--color-heading); }
+.kpi .row { display: flex; justify-content: space-between; align-items: baseline; margin-top: 0.4rem; font-size: 0.875rem; color: var(--color-ink-muted); }
+.kpi .row strong { font-family: var(--font-display); font-weight: 500; color: var(--color-ink); }
+.kpi .row.primary { flex-direction: column; align-items: flex-start; gap: 0; margin-bottom: 0.35rem; }
+.kpi .row.primary strong { font-size: 2rem; line-height: 1.1; letter-spacing: -0.01em; color: var(--color-heading); }
+.chart svg { width: 100%; height: 140px; margin-top: 0.75rem; }
+.chart rect { fill: var(--color-accent); }
+.chart:nth-child(2n) rect { fill: var(--color-accent-secondary); }
+@keyframes arrive { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+/* CopilotKit chat mapped onto the tokens */
+aside copilot-chat {
+  flex: 1; min-height: 0;
+  --cpk-font-sans: var(--font-text); --cpk-default-font-family: var(--font-text); --cpk-font-mono: var(--font-code); --cpk-default-mono-font-family: var(--font-code);
+  --cpk-color-black: #0b1220;
+  --cpk-color-gray-900: #0b1220; --cpk-color-gray-800: #16243a; --cpk-color-gray-700: #363d4b; --cpk-color-gray-600: #5c667a;
+  --cpk-color-gray-500: #7a8396; --cpk-color-gray-400: #9aa3b4; --cpk-color-gray-300: #c2c9d6; --cpk-color-gray-200: #d6dbe5;
+  --cpk-color-gray-100: #e9edf3; --cpk-color-gray-50: #f4f6f9;
+  font-family: var(--font-text); color: var(--color-ink);
+}
+
+aside copilot-chat textarea:focus-visible { outline: none; }
+aside .copilotKitInput { border: 1px solid var(--color-stroke-strong); border-radius: 12px; box-shadow: none; transition: border-color 0.2s ease, box-shadow 0.2s ease; }
+aside .copilotKitInput:focus-within { border-color: var(--color-accent); box-shadow: 0 0 0 3px rgba(47, 125, 209, 0.22); }
+
+/* Dark theme: lift borders instead of shadows, keep the description a recessed panel. */
+:root[data-theme="dark"] .card:hover { box-shadow: none; border-color: var(--color-stroke-strong); }
+:root[data-theme="dark"] .description { border: 1px solid var(--color-stroke); box-shadow: none; }
+:root[data-theme="dark"] aside copilot-chat {
+  --cpk-color-white: var(--color-light-raised);
+  --cpk-color-gray-50: #182131; --cpk-color-gray-200: #2c3a52; --cpk-color-gray-600: #9fadc4;
+  --cpk-color-gray-700: #c3cde0; --cpk-color-gray-800: #182131; --cpk-color-gray-900: #e6ecf7;
+}
+:root[data-theme="dark"] aside .copilotKitInput { background: var(--color-light-alt); }
+:root[data-theme="dark"] aside :is(copilot-chat, copilot-chat-message-view, copilot-chat-user-message, copilot-chat-assistant-message, copilot-chat-input) { background-color: var(--color-light-raised); color: var(--color-ink); }
+:root[data-theme="dark"] aside copilot-chat-user-message-renderer { background-color: var(--color-light-alt); color: var(--color-ink); border: 1px solid var(--color-stroke); }
+:root[data-theme="dark"] aside .tool-card { background-color: var(--color-light-alt); border-color: var(--color-stroke); color: var(--color-ink); }
+:root[data-theme="dark"] aside [class*="dark:from-"] { background-image: linear-gradient(to top, var(--color-light-raised), transparent) !important; }
+:root[data-theme="dark"] aside .copilotKitInput button:last-of-type:not(:disabled) { background-color: var(--color-accent-strong); color: #fff; }
+:root[data-theme="dark"] aside .copilotKitInput button:last-of-type:disabled { background-color: var(--color-stroke); color: var(--color-ink-muted); }
+
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
