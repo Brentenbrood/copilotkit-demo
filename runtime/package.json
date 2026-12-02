@@ -10,6 +10,7 @@
   "author": "",
   "license": "ISC",
   "dependencies": {
+    "@ai-sdk/openai-compatible": "^2.0.96",
     "@copilotkit/runtime": "^1.84.0",
     "ai": "^6.0.322"
   }

@@ -30,6 +30,11 @@ yarn-error.log
 !.vscode/mcp.json
 .history/*
 
+# Local environment
+.env
+.env.*
+!.env.example
+
 # Miscellaneous
 app/.angular/cache
 .sass-cache/
